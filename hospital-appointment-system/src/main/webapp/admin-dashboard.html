@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Hospital Appointment System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🏥 Hospital Appointment System</div>
+            <div class="nav-menu">
+                <span id="userName" class="user-name"></span>
+                <a href="logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('reports')">Reports & Analytics</button>
+            <button class="tab-btn" onclick="switchTab('doctors')">Manage Doctors</button>
+            <button class="tab-btn" onclick="switchTab('patients')">Manage Patients</button>
+            <button class="tab-btn" onclick="switchTab('appointments')">All Appointments</button>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports-tab" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Doctors</h3>
+                    <p id="totalDoctors" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Patients</h3>
+                    <p id="totalPatients" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Appointments</h3>
+                    <p id="totalAppointments" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingAppointments" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Approved</h3>
+                    <p id="approvedAppointments" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Declined</h3>
+                    <p id="declinedAppointments" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <p id="completedAppointments" class="stat-number">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Doctors Tab -->
+        <div id="doctors-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Manage Doctors</h2>
+                    <button class="btn btn-primary" onclick="showAddDoctorModal()">Add New Doctor</button>
+                </div>
+                <div id="doctors-list"></div>
+            </div>
+        </div>
+
+        <!-- Manage Patients Tab -->
+        <div id="patients-tab" class="tab-content">
+            <div class="card">
+                <h2>Manage Patients</h2>
+                <div id="patients-list"></div>
+            </div>
+        </div>
+
+        <!-- All Appointments Tab -->
+        <div id="appointments-tab" class="tab-content">
+            <div class="card">
+                <h2>All Appointments</h2>
+                <div id="appointments-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Doctor Modal -->
+    <div id="addDoctorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddDoctorModal()">&times;</span>
+            <h2>Add New Doctor</h2>
+            <form id="addDoctorForm" onsubmit="addDoctor(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">Specialization *</label>
+                    <input type="text" id="specialization" name="specialization" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="qualification">Qualification *</label>
+                    <input type="text" id="qualification" name="qualification" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startTime">Available From *</label>
+                        <input type="time" id="startTime" name="startTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endTime">Available To *</label>
+                        <input type="time" id="endTime" name="endTime" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Add Doctor</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

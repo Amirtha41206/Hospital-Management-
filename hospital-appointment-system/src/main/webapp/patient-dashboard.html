@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - Hospital Appointment System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🏥 Hospital Appointment System</div>
+            <div class="nav-menu">
+                <span id="userName" class="user-name"></span>
+                <a href="logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Patient Dashboard</h1>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('search')">Search Doctors</button>
+            <button class="tab-btn" onclick="switchTab('appointments')">My Appointments</button>
+        </div>
+
+        <!-- Search Doctors Tab -->
+        <div id="search-tab" class="tab-content active">
+            <div class="card">
+                <h2>Search Doctors by Specialization</h2>
+                <div class="form-group">
+                    <label for="specialization">Select Specialization</label>
+                    <select id="specialization" onchange="searchDoctors()">
+                        <option value="">All Specializations</option>
+                    </select>
+                </div>
+
+                <div id="doctors-list" class="doctors-grid"></div>
+            </div>
+        </div>
+
+        <!-- My Appointments Tab -->
+        <div id="appointments-tab" class="tab-content">
+            <div class="card">
+                <h2>My Appointments</h2>
+                <div id="appointments-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Appointment Modal -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookModal()">&times;</span>
+            <h2>Book Appointment</h2>
+            <form id="bookForm" onsubmit="bookAppointment(event)">
+                <input type="hidden" id="selectedDoctorId" name="doctorId">
+                <div id="doctorInfo" class="doctor-info"></div>
+
+                <div class="form-group">
+                    <label for="appointmentDate">Appointment Date *</label>
+                    <input type="date" id="appointmentDate" name="appointmentDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentTime">Appointment Time *</label>
+                    <input type="time" id="appointmentTime" name="appointmentTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Reason for Visit *</label>
+                    <textarea id="reason" name="reason" rows="3" required placeholder="Describe your symptoms or reason for visit"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/patient.js"></script>
+</body>
+</html>
