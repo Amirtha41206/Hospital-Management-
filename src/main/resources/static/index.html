@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Appointment System</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script defer src="/static/app.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Hospital Appointment System</h1>
+    <section id="auth">
+        <h2>Login (use browser Basic Auth after registration)</h2>
+        <p>Register as Patient:</p>
+        <form id="registerForm">
+            <input name="username" placeholder="Username" required>
+            <input name="email" placeholder="Email" required>
+            <input name="password" placeholder="Password" type="password" required>
+            <input name="fullName" placeholder="Full name" required>
+            <input name="phone" placeholder="Phone">
+            <input name="address" placeholder="Address">
+            <button type="submit">Register</button>
+        </form>
+    </section>
+
+    <section id="search">
+        <h2>Search Doctors</h2>
+        <input id="spec" placeholder="Specialization e.g. cardiology">
+        <button id="searchBtn">Search</button>
+        <ul id="results"></ul>
+    </section>
+
+    <section id="booking">
+        <h2>Book Appointment</h2>
+        <input id="doctorId" placeholder="Doctor ID">
+        <input id="appointmentTime" placeholder="YYYY-MM-DDTHH:MM">
+        <input id="notes" placeholder="Notes">
+        <button id="bookBtn">Book</button>
+    </section>
+
+    <section id="myAppointments">
+        <h2>My Appointments</h2>
+        <button id="loadAppts">Load</button>
+        <ul id="apptList"></ul>
+    </section>
+</div>
+</body>
+</html>
+
