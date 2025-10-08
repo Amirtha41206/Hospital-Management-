@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Hospital Appointment System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>🏥 Hospital Appointment System</h1>
+                <p>Login to your account</p>
+            </div>
+            
+            <div id="error-message" class="error-message" style="display: none;"></div>
+            <div id="success-message" class="success-message" style="display: none;"></div>
+
+            <form id="loginForm" action="login" method="POST">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="register.html">Register as Patient</a></p>
+            </div>
+
+            <div class="demo-credentials">
+                <h3>Demo Credentials:</h3>
+                <div class="credential-card">
+                    <strong>Admin:</strong> admin@hospital.com / admin123
+                </div>
+                <div class="credential-card">
+                    <strong>Doctor:</strong> dr.smith@hospital.com / doctor123
+                </div>
+                <div class="credential-card">
+                    <strong>Patient:</strong> patient@example.com / patient123
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Display error or success messages from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+        const success = urlParams.get('success');
+
+        if (error) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = error;
+            errorDiv.style.display = 'block';
+        }
+
+        if (success) {
+            const successDiv = document.getElementById('success-message');
+            successDiv.textContent = success;
+            successDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Hospital Appointment System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🏥 Hospital Appointment System</div>
+            <div class="nav-menu">
+                <span id="userName" class="user-name"></span>
+                <a href="logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Doctor Dashboard</h1>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('appointments')">Appointments</button>
+            <button class="tab-btn" onclick="switchTab('profile')">Profile & Availability</button>
+        </div>
+
+        <!-- Appointments Tab -->
+        <div id="appointments-tab" class="tab-content active">
+            <div class="card">
+                <h2>Patient Appointments</h2>
+                <div id="appointments-list"></div>
+            </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile-tab" class="tab-content">
+            <div class="card">
+                <h2>My Profile</h2>
+                <div id="profile-info"></div>
+            </div>
+
+            <div class="card">
+                <h2>Update Availability</h2>
+                <form id="availabilityForm" onsubmit="updateAvailability(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startTime">Start Time</label>
+                            <input type="time" id="startTime" name="startTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">End Time</label>
+                            <input type="time" id="endTime" name="endTime" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Availability</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDetailsModal()">&times;</span>
+            <h2>Appointment Details</h2>
+            <div id="appointmentDetails"></div>
+            <form id="statusForm" onsubmit="updateAppointmentStatus(event)">
+                <input type="hidden" id="appointmentId" name="appointmentId">
+                <div class="form-group">
+                    <label for="status">Update Status</label>
+                    <select id="status" name="status" required>
+                        <option value="APPROVED">Approve</option>
+                        <option value="DECLINED">Decline</option>
+                        <option value="COMPLETED">Mark as Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Add notes (optional)"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Update Status</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/doctor.js"></script>
+</body>
+</html>
